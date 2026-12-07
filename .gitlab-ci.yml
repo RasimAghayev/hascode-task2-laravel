@@ -3,13 +3,13 @@
   - test
 
 validate:
-  image: php:8.2-cli
+  image: php:8.6-cli
   script:
     - php -v
     - echo CI_VALIDATION_OK
 
 test:
-  image: php:8.2-cli
+  image: php:8.6-cli
   script:
     - composer validate --no-check-publish 2>/dev/null || echo "composer validate skipped"
     - echo CI_TEST_OK
