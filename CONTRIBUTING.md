@@ -45,15 +45,18 @@ Feature requests are welcome! Create an issue using the **Feature Request** temp
 All feature/fix branches must follow the pattern:
 
 ```
-phase-<n>/<topic>
+<type>/<issue>-<slug>
 ```
 
-Examples:
-- `phase-15/community-standards`
-- `phase-6/upgrade-laravel-11`
-- `phase-8/add-api-authentication`
+`<type>` is one of `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `style`, `security`, `sync`.
+The `branch-flow-guard` check rejects any other branch name in a PR into `test`.
 
-Branches are cut from `test` (the integration branch).
+Examples:
+- `chore/110-governance-baseline`
+- `build/42-upgrade-laravel-11`
+- `feat/57-add-api-authentication`
+
+Branches are cut from `test` (the integration branch). Changes flow `<type>/<issue>-<slug>` → `test` → `preview` → `main`.
 
 ### Commit Convention
 
@@ -122,7 +125,7 @@ cd hascode-task2-laravel
 # 2. Create feature branch from 'test'
 git fetch origin
 git checkout test
-git checkout -b phase-<n>/<topic>
+git checkout -b <type>/<issue>-<slug>
 
 # 3. Install dependencies
 composer install
@@ -150,7 +153,7 @@ git add .
 git commit -m "feat(scope): description"
 
 # 10. Push and open PR to 'test'
-git push origin phase-<n>/<topic>
+git push origin <type>/<issue>-<slug>
 # Open PR via GitHub UI or: gh pr create --base test
 ```
 
